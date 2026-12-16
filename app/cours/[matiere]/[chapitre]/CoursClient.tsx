@@ -657,11 +657,11 @@ function RevisionTab({ matiere, chapitre }: { matiere: Matiere; chapitre: Chapit
         </section>
       )}
 
-      {data.schema_logique?.etapes?.length > 0 && (
+      {(data.schema_logique?.etapes?.length ?? 0) > 0 && (
         <section>
-          <h2 className="text-base font-bold mb-3" style={{ color: '#1e3a5f' }}>{data.schema_logique.titre}</h2>
+          <h2 className="text-base font-bold mb-3" style={{ color: '#1e3a5f' }}>{data.schema_logique!.titre}</h2>
           <div className="bg-white rounded-xl border border-slate-200 p-5">
-            {data.schema_logique.etapes.map((e, i) => (
+            {data.schema_logique!.etapes.map((e, i) => (
               <div key={i} className="flex gap-4 mb-4 last:mb-0">
                 <div className="flex flex-col items-center">
                   <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" style={{ backgroundColor: matiere.color }}>{e.numero}</div>
