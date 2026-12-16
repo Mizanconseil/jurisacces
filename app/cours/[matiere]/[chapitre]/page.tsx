@@ -1,7 +1,10 @@
-export const dynamic = 'force-dynamic';
 import { notFound } from 'next/navigation';
 import { MATIERES } from '@/lib/legal-data';
 import CoursClient from './CoursClient';
+
+export function generateStaticParams() {
+  return MATIERES.flatMap((m) => m.chapitres.map((ch) => ({ matiere: m.id, chapitre: ch.id })));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ matiere: string; chapitre: string }> }) {
   const { matiere, chapitre } = await params;
