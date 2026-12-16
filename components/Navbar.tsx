@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, Suspense } from 'react';
 import { Menu, X, Scale } from 'lucide-react';
-import dynamic from 'next/dynamic';
-
-const AuthButtons = dynamic(() => import('./AuthButtons'), { ssr: false });
+// AuthButtons désactivé en attente de l'instance Clerk Production
 
 const NAV_LINKS = [
   { href: '/cours', label: 'Cours' },
@@ -118,12 +116,7 @@ export default function Navbar() {
             </Suspense>
           </div>
 
-          {/* Auth buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <Suspense fallback={null}>
-              <AuthButtons />
-            </Suspense>
-          </div>
+          {/* Auth buttons — à réactiver avec l'instance Clerk Production */}
 
           {/* Mobile hamburger */}
           <button
@@ -142,11 +135,6 @@ export default function Navbar() {
           <Suspense fallback={<StaticNavLinks mobile onClose={() => setOpen(false)} />}>
             <NavLinks mobile onClose={() => setOpen(false)} />
           </Suspense>
-          <div className="pt-2 border-t border-slate-100 mt-2 flex flex-col gap-2">
-            <Suspense fallback={null}>
-              <AuthButtons />
-            </Suspense>
-          </div>
         </div>
       )}
     </nav>
