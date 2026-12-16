@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { notFound } from 'next/navigation';
 import { MATIERES } from '@/lib/legal-data';
 import CoursClient from './CoursClient';
