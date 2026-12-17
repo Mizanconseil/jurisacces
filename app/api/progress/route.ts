@@ -1,33 +1,36 @@
-import { auth, clerkClient } from '@clerk/nextjs/server';
+import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-  const { userId } = await auth();
-  if (!userId) return NextResponse.json({ completed: [] });
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ completed: [] });
 
-  const client = await clerkClient();
-  const user = await client.users.getUser(userId);
-  const completed = (user.publicMetadata?.completedChapters as string[]) ?? [];
-  return NextResponse.json({ completed });
+  const { data } = await supabase
+    .from('progress')
+    .select('chapter_id')
+    .eq('user_id', user.id);
+
+  return NextResponse.json({ completed: (data ?? []).map((r) => r.chapter_id) });
 }
 
 export async function POST(req: Request) {
-  const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
   const { chapterId, done } = await req.json() as { chapterId: string; done: boolean };
 
-  const client = await clerkClient();
-  const user = await client.users.getUser(userId);
-  const current = (user.publicMetadata?.completedChapters as string[]) ?? [];
+  if (done) {
+    await supabase.from('progress').upsert({ user_id: user.id, chapter_id: chapterId });
+  } else {
+    await supabase.from('progress').delete().eq('user_id', user.id).eq('chapter_id', chapterId);
+  }
 
-  const updated = done
-    ? Array.from(new Set([...current, chapterId]))
-    : current.filter((id) => id !== chapterId);
+  const { data } = await supabase
+    .from('progress')
+    .select('chapter_id')
+    .eq('user_id', user.id);
 
-  await client.users.updateUserMetadata(userId, {
-    publicMetadata: { completedChapters: updated },
-  });
-
-  return NextResponse.json({ completed: updated });
+  return NextResponse.json({ completed: (data ?? []).map((r) => r.chapter_id) });
 }
