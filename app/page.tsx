@@ -119,6 +119,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Stats bar */}
+      <section className="border-y border-slate-100 py-8" style={{ backgroundColor: '#f8fafc' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+            {[
+              { value: '9', label: 'Matières couvertes', sub: 'L1 → CRFPA' },
+              { value: '35+', label: 'Chapitres de cours', sub: 'Plan · Fiche · Jurisprudences' },
+              { value: '25+', label: 'Flashcards', sub: 'Sources officielles citées' },
+              { value: '100 %', label: 'Gratuit', sub: 'Pour les étudiants boursiers' },
+            ].map(({ value, label, sub }) => (
+              <div key={label} className="flex flex-col items-center">
+                <dt className="text-3xl font-bold" style={{ color: '#1e3a5f' }}>{value}</dt>
+                <dd className="text-sm font-medium mt-1" style={{ color: '#1e293b' }}>{label}</dd>
+                <dd className="text-xs mt-0.5" style={{ color: '#94a3b8' }}>{sub}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* Features */}
       <section id="fonctionnalites" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h2 className="text-3xl font-bold text-center mb-4" style={{ color: '#1e3a5f' }}>
