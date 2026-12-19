@@ -19,12 +19,31 @@ export default function AuthModal({ defaultMode = 'login', onClose }: AuthModalP
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [emailConfirm, setEmailConfirm] = useState('');
 
   const supabase = createClient();
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+
+    if (!emailRegex.test(email)) {
+      setError("L'adresse email n'est pas valide (ex. : prenom@domaine.fr).");
+      return;
+    }
+    if (mode === 'signup') {
+      if (email !== emailConfirm) {
+        setError('Les deux adresses email ne correspondent pas.');
+        return;
+      }
+      if (password.length < 6) {
+        setError('Le mot de passe doit contenir au moins 6 caractères.');
+        return;
+      }
+    }
+
     setLoading(true);
     if (mode === 'signup') {
       const { error } = await supabase.auth.signUp({ email, password });
@@ -62,14 +81,35 @@ export default function AuthModal({ defaultMode = 'login', onClose }: AuthModalP
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
                 <input
-                  type="email"
+                  type="text"
                   required
                   value={email}
-                  onChange={e => setEmail(e.target.value)}
+                  onChange={e => setEmail(e.target.value.trim())}
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   placeholder="votre@email.fr"
+                  autoComplete="email"
                 />
               </div>
+
+              {mode === 'signup' && (
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Confirmer l'email</label>
+                  <input
+                    type="text"
+                    required
+                    value={emailConfirm}
+                    onChange={e => setEmailConfirm(e.target.value.trim())}
+                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                      emailConfirm && emailConfirm !== email ? 'border-red-400' : 'border-slate-300'
+                    }`}
+                    placeholder="votre@email.fr"
+                    autoComplete="off"
+                  />
+                  {emailConfirm && emailConfirm !== email && (
+                    <p className="text-xs text-red-500 mt-1">Les adresses ne correspondent pas.</p>
+                  )}
+                </div>
+              )}
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Mot de passe</label>
                 <div className="relative">
@@ -104,11 +144,11 @@ export default function AuthModal({ defaultMode = 'login', onClose }: AuthModalP
             <p className="mt-4 text-center text-sm text-slate-500">
               {mode === 'login' ? (
                 <>Pas encore de compte ?{' '}
-                  <button onClick={() => { setMode('signup'); setError(''); }} className="text-blue-600 font-medium hover:underline">S'inscrire</button>
+                  <button onClick={() => { setMode('signup'); setError(''); setEmailConfirm(''); }} className="text-blue-600 font-medium hover:underline">S'inscrire</button>
                 </>
               ) : (
                 <>Déjà un compte ?{' '}
-                  <button onClick={() => { setMode('login'); setError(''); }} className="text-blue-600 font-medium hover:underline">Se connecter</button>
+                  <button onClick={() => { setMode('login'); setError(''); setEmailConfirm(''); }} className="text-blue-600 font-medium hover:underline">Se connecter</button>
                 </>
               )}
             </p>
