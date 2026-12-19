@@ -5,12 +5,18 @@ const EXAM_ALERTS = [
   { exam: 'CRFPA', note: "Le Code civil, le Code pénal, le Code de procédure civile et le Code de procédure pénale sont autorisés. L'édition doit être vierge de toute annotation manuscrite." },
   { exam: 'L1 / L2 Droit civil', note: "Vérifiez auprès de votre UFR si l'édition annotée est admise ou non — les règles varient selon les universités." },
   { exam: 'Concours ENM', note: "Les codes autorisés varient selon les épreuves. Consultez le programme officiel de l'ENM pour l'année en cours." },
+  { exam: 'Concours ENM — Auditeur de justice', note: "Codes autorisés selon les épreuves (note de synthèse, cas pratique). Vérifier impérativement la liste officielle publiée par l'ENM avant chaque session. Les codes doivent être vierges de toute annotation." },
+  { exam: 'Attaché territorial / Administrateur de l\'État', note: "La note administrative et le cas pratique se font généralement sans documentation. La composition de droit public peut autoriser certains textes constitutionnels — vérifier le règlement de l'épreuve." },
 ];
 
 const OCCASION_MOCK = [
   { title: 'Code civil 2025 (Dalloz)', price: 12, edition: '2025', condition: 'Bon état', city: 'Paris', note: 'Quelques surlignages discrets' },
   { title: "Code pénal 2024 (LexisNexis)", price: 8, edition: '2024', condition: 'Très bon état', city: 'Lyon', note: 'Vierge' },
   { title: 'Code du travail 2025 (Dalloz)', price: 15, edition: '2025', condition: 'Bon état', city: 'Toulouse', note: 'Post-its retirés' },
+  { title: 'Code de procédure civile 2025 (Dalloz)', price: 11, edition: '2025', condition: 'Très bon état', city: 'Bordeaux', note: 'Aucune annotation' },
+  { title: 'Code de commerce 2024 (LexisNexis)', price: 10, edition: '2024', condition: 'Bon état', city: 'Nantes', note: "Quelques signets, pas d'écriture" },
+  { title: 'Code du travail 2024 (Dalloz)', price: 13, edition: '2024', condition: 'Bon état', city: 'Strasbourg', note: 'Surlignages légers' },
+  { title: 'Code administratif 2025 (Dalloz)', price: 14, edition: '2025', condition: 'Comme neuf', city: 'Rennes', note: 'Non utilisé' },
 ];
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -115,6 +121,35 @@ export default function BibliothequePage() {
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Manuels de référence */}
+      <div className="mb-10">
+        <h2 className="font-semibold text-sm uppercase tracking-wide mb-5" style={{ color: '#94a3b8' }}>
+          Manuels de référence — Par matière
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            { matiere: 'Droit civil', ouvrages: ['Terré, Simler, Lequette — Droit civil : Les obligations (Dalloz Précis)', 'Malaurie, Aynès — Droit des personnes (LGDJ)', 'Flour, Aubert — Les obligations (Sirey)'] },
+            { matiere: 'Droit pénal', ouvrages: ['Rassat — Droit pénal général (PUF)', 'Desportes, Le Gunehec — Droit pénal général (Economica)', 'Mayaud — Droit pénal général (PUF)'] },
+            { matiere: 'Droit administratif', ouvrages: ['Chapus — Droit administratif général (Montchrestien)', 'Long, Weil, Braibant — Les grands arrêts de la jurisprudence administrative (Dalloz)', 'Vedel, Delvolvé — Droit administratif (PUF)'] },
+            { matiere: 'Droit constitutionnel', ouvrages: ['Favoreu et al. — Droit constitutionnel (Dalloz Précis)', 'Rousseau — Droit du contentieux constitutionnel (LGDJ)', 'Turpin — Droit constitutionnel (PUF)'] },
+            { matiere: 'Droit du travail', ouvrages: ['Waquet, Patin — Droit du travail (LGDJ)', 'Pelissier, Supiot, Jeammaud — Droit du travail (Dalloz Précis)', 'Favennec-Héry, Verkindt — Droit du travail (LGDJ)'] },
+            { matiere: 'Procédure civile', ouvrages: ['Cadiet, Jeuland — Droit judiciaire privé (LexisNexis)', 'Guinchard et al. — Droit processuel (Dalloz Précis)', 'Vincent, Guinchard — Procédure civile (Dalloz)'] },
+          ].map(({ matiere, ouvrages }) => (
+            <div key={matiere} className="bg-white rounded-xl border border-slate-200 p-5">
+              <h3 className="text-sm font-bold mb-3" style={{ color: '#1e3a5f' }}>{matiere}</h3>
+              <ul className="space-y-2">
+                {ouvrages.map((o, i) => (
+                  <li key={i} className="text-xs leading-relaxed flex items-start gap-2" style={{ color: '#475569' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#94a3b8' }}>·</span>
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 

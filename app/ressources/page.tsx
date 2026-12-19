@@ -77,6 +77,54 @@ const CATEGORIES = [
       { id: 'marchés-publics-pratique', label: 'Marchés publics essentiels', desc: 'Seuils 2024, procédures, recours précontractuels' },
     ],
   },
+  {
+    id: 'numerique-donnees',
+    label: 'Numérique & données personnelles',
+    color: '#6366f1',
+    colorLight: '#eef2ff',
+    memos: [
+      { id: 'rgpd-bases', label: 'RGPD — Bases pratiques', desc: 'Bases légales, droits des personnes, obligations du responsable de traitement' },
+      { id: 'droit-oubli', label: 'Droit à l\'effacement', desc: 'Conditions, exceptions, procédure devant la CNIL' },
+      { id: 'cnil-signalement', label: 'Signalement CNIL', desc: 'Violations de données, notification obligatoire, délais' },
+      { id: 'contrats-numeriques', label: 'Contrats numériques', desc: 'CGU, formation du contrat en ligne, droit de rétractation e-commerce' },
+    ],
+  },
+  {
+    id: 'consommation',
+    label: 'Droit de la consommation',
+    color: '#db2777',
+    colorLight: '#fdf2f8',
+    memos: [
+      { id: 'clauses-abusives', label: 'Clauses abusives', desc: 'Liste noire, liste grise, sanction — art. L212-1 Code conso.' },
+      { id: 'garanties-legales', label: 'Garanties légales', desc: 'Conformité (2 ans), vices cachés, garantie commerciale — comparaison' },
+      { id: 'credit-conso', label: 'Crédit à la consommation', desc: 'Offre préalable, TAEG, délai de rétractation 14 jours, déchéance du terme' },
+      { id: 'demarchage', label: 'Démarchage & vente à distance', desc: 'Droit de rétractation 14 jours, information précontractuelle, pratiques commerciales trompeuses' },
+    ],
+  },
+  {
+    id: 'penal-pratique',
+    label: 'Procédure pénale pratique',
+    color: '#dc2626',
+    colorLight: '#fef2f2',
+    memos: [
+      { id: 'garde-a-vue', label: 'Garde à vue', desc: 'Conditions, durée, droits du gardé à vue, intervention de l\'avocat' },
+      { id: 'composition-penale', label: 'Alternatives aux poursuites', desc: 'Classement sans suite, médiation pénale, composition pénale, CRPC' },
+      { id: 'cjip', label: 'Convention judiciaire d\'intérêt public', desc: 'Champ, procédure, contrôle judiciaire — outil du parquet national financier' },
+      { id: 'victime-penale', label: 'Droits de la victime', desc: 'Constitution de partie civile, indemnisation FGTI/CIVI, aide aux victimes' },
+    ],
+  },
+  {
+    id: 'propriete-intellectuelle',
+    label: 'Propriété intellectuelle',
+    color: '#0891b2',
+    colorLight: '#ecfeff',
+    memos: [
+      { id: 'droit-auteur', label: 'Droit d\'auteur', desc: 'Originalité, droits moraux et patrimoniaux, durée 70 ans post mortem' },
+      { id: 'marques', label: 'Droit des marques', desc: 'Enregistrement INPI, signes distinctifs, contrefaçon, prescription 5 ans' },
+      { id: 'brevets', label: 'Brevets d\'invention', desc: 'Conditions (nouveauté, activité inventive, application industrielle), durée 20 ans, opposabilité' },
+      { id: 'noms-domaine', label: 'Noms de domaine', desc: 'Cybersquatting, procédure UDRP, lien avec les marques, .fr et AFNIC' },
+    ],
+  },
 ];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
