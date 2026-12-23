@@ -13,6 +13,14 @@ const SUGGESTIONS = [
   "Expliquez la distinction entre faute pénale et faute civile.",
   "Qu'est-ce que le recours pour excès de pouvoir ?",
   "Comment fonctionne la prescription extinctive en droit civil ?",
+  "Quels sont les éléments constitutifs d'une infraction pénale ?",
+  "Expliquez le principe de légalité des délits et des peines.",
+  "Quelle est la différence entre nullité absolue et nullité relative ?",
+  "Comment se forme un contrat de travail à durée indéterminée ?",
+  "Qu'est-ce que l'effet direct du droit de l'Union européenne ?",
+  "Expliquez la hiérarchie des normes selon Kelsen.",
+  "Quelles sont les voies de recours en matière civile ?",
+  "Comment fonctionne la responsabilité du fait d'autrui ?",
 ];
 
 function TypingIndicator() {
@@ -120,7 +128,7 @@ export default function ChatPage() {
               Chaque réponse cite ses sources. Si la source n'est pas disponible, l'IA vous le dit.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-              {SUGGESTIONS.map((s, i) => (
+              {SUGGESTIONS.slice(0, 4).map((s, i) => (
                 <button
                   key={i}
                   onClick={() => send(s)}

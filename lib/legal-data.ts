@@ -450,6 +450,9 @@ export const MATIERES: Matiere[] = [
       { id: 'instance', title: "L'instance civile", desc: 'Introduction, parties, preuves, procédures', niveau: 'L3–M1' },
       { id: 'jugements', title: 'Les jugements', desc: 'Formation, effets, autorité de la chose jugée', niveau: 'M1' },
       { id: 'voies-de-recours', title: 'Voies de recours', desc: 'Appel, cassation, opposition, tierce opposition', niveau: 'M1–M2' },
+      { id: 'mesures-provisoires', title: 'Mesures provisoires et conservatoires', desc: 'Référés, saisies conservatoires, ordonnances sur requête', niveau: 'L3–M1' },
+      { id: 'execution-forcee', title: 'Exécution forcée', desc: 'Titre exécutoire, saisies, astreinte, procédures de recouvrement', niveau: 'M1–M2' },
+      { id: 'arbitrage', title: 'Arbitrage et modes alternatifs', desc: "Convention d'arbitrage, sentence, médiation, conciliation judiciaire", niveau: 'M1–M2' },
     ],
   },
   {
@@ -462,6 +465,8 @@ export const MATIERES: Matiere[] = [
       { id: 'contrat-de-travail', title: 'Contrat de travail', desc: 'Formation, exécution, modification', niveau: 'L3–M1' },
       { id: 'rupture-du-contrat', title: 'Rupture du contrat de travail', desc: 'Licenciement, démission, rupture conventionnelle', niveau: 'M1–M2' },
       { id: 'relations-collectives', title: 'Relations collectives', desc: 'Syndicats, grève, négociation collective', niveau: 'M1–M2' },
+      { id: 'sante-securite', title: 'Santé et sécurité au travail', desc: "Obligations de l'employeur, CSSCT, accident du travail, maladie professionnelle", niveau: 'L3–M1' },
+      { id: 'discrimination-harcelement', title: 'Discrimination et harcèlement', desc: 'Définitions légales, charge de la preuve, sanctions civiles et pénales', niveau: 'M1–M2' },
     ],
   },
   {
@@ -472,8 +477,10 @@ export const MATIERES: Matiere[] = [
     description: "Institutions, sources et droit matériel de l'Union",
     chapitres: [
       { id: 'institutions-ue', title: "Institutions de l'UE", desc: 'Commission, Conseil, Parlement, CJUE', niveau: 'L2' },
-      { id: 'sources-droit-ue', title: 'Sources du droit de l\'UE', desc: 'Droit primaire, dérivé, effet direct, primauté', niveau: 'L2–L3' },
+      { id: 'sources-droit-ue', title: "Sources du droit de l'UE", desc: 'Droit primaire, dérivé, effet direct, primauté', niveau: 'L2–L3' },
       { id: 'libertes-fondamentales', title: 'Libertés fondamentales', desc: 'Marché intérieur, libre circulation', niveau: 'L3–M1' },
+      { id: 'droit-derive', title: 'Actes de droit dérivé', desc: 'Règlements, directives, décisions — hiérarchie, transposition, invocabilité', niveau: 'L3–M1' },
+      { id: 'contentieux-ue', title: "Contentieux de l'Union européenne", desc: 'Recours en annulation, en carence, en manquement, renvoi préjudiciel', niveau: 'M1–M2' },
     ],
   },
   {
