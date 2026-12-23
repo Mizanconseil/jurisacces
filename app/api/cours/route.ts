@@ -18,8 +18,8 @@ Niveau cible : ${niveau}
 Rédige un cours exhaustif, au niveau des meilleurs manuels universitaires français (Dalloz Précis, LGDJ Traités, Themis PUF). Cite les articles de loi avec leur numéro exact, les arrêts de référence avec leur date et leur portée. N'invente aucune source.`;
 
   const stream = client.messages.stream({
-    model: 'claude-haiku-4-5-20251001',
-    max_tokens: 4096,
+    model: 'claude-sonnet-5',
+    max_tokens: 8192,
     system: SYSTEM_PROMPTS.cours,
     messages: [{ role: 'user', content: userPrompt }],
   });
