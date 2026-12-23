@@ -130,14 +130,22 @@ export default function ExerciceClient({ exerciceType }: { exerciceType: string 
       </h1>
 
       <div className="flex flex-wrap items-center gap-3 mb-8">
-        <input
-          type="text"
+        <select
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          placeholder="Thème (ex : droit civil, contrats…)"
-          className="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-400"
+          className="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-400 bg-white"
           style={{ color: '#1e293b', minWidth: '220px' }}
-        />
+        >
+          <option>Droit civil</option>
+          <option>Droit pénal</option>
+          <option>Droit administratif</option>
+          <option>Droit constitutionnel</option>
+          <option>Droit commercial</option>
+          <option>Procédure civile</option>
+          <option>Droit du travail</option>
+          <option>Droit de l&apos;Union européenne</option>
+          <option>Culture générale juridique</option>
+        </select>
         <button
           onClick={generateEnonce}
           disabled={loading}

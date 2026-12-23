@@ -87,9 +87,10 @@ export default function DashboardPage() {
   const [completed, setCompleted] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [notLoggedIn, setNotLoggedIn] = useState(false);
-  const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const [today, setToday] = useState('');
 
   useEffect(() => {
+    setToday(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
     fetch('/api/progress')
       .then((r) => r.json())
       .then((d) => {
